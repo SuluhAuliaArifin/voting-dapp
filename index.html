@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting DApp</title>
+  <script src="https://cdn.ethers.io/lib/ethers-6.6.0.umd.min.js" type="text/javascript"></script>
+</head>
+<body>
+  <h1>Voting DApp</h1>
+
+  <div>
+    <input type="text" id="candidateName" placeholder="Nama Kandidat">
+    <button id="addBtn" disabled>Tambah Kandidat</button>
+  </div>
+
+  <script>
+    const contractAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3"; // ganti setelah deploy
+    const contractABI = [
+      "function owner() public view returns (address)",
+      "function addProposal(string _description) public"
+    ];
+
+    let provider, signer, votingContract;
+
+    async function init() {
+      if (!window.ethereum) {
+        alert("❌ MetaMask tidak ditemukan!");
+        return;
+      }
+
+      provider = new ethers.BrowserProvider(window.ethereum);
+      await provider.send("eth_requestAccounts", []);
+      signer = await provider.getSigner();
+
+      votingContract = new ethers.Contract(contractAddress, contractABI, signer);
+
+      // 🔹 Ambil alamat owner dan user yang connect
+      const ownerAddress = (await votingContract.owner()).toLowerCase();
+      const userAddress = (await signer.getAddress()).toLowerCase();
+
+      console.log("👑 Owner:", ownerAddress);
+      console.log("🙋 User:", userAddress);
+
+      if (userAddress === ownerAddress) {
+        console.log("✅ Kamu owner → tombol aktif");
+        document.getElementById("addBtn").disabled = false;
+      } else {
+        console.log("❌ Kamu bukan owner → tombol mati");
+        document.getElementById("addBtn").disabled = true;
+      }
+    }
+
+    async function addCandidate() {
+      const name = document.getElementById("candidateName").value.trim();
+      if (!name) return alert("Isi nama kandidat!");
+
+      try {
+        const tx = await votingContract.addProposal(name);
+        await tx.wait();
+        alert(`✅ Kandidat "${name}" berhasil ditambahkan!`);
+        document.getElementById("candidateName").value = "";
+      } catch (err) {
+        console.error(err);
+        alert("❌ Gagal menambahkan kandidat: " + err.message);
+      }
+    }
+
+    document.getElementById("addBtn").onclick = addCandidate;
+
+    window.addEventListener("load", init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Voting DApp Modern</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-8">
+      <h1 class="text-3xl font-bold text-center mb-6">🗳️ Voting DApp</h1>
+
+      <!-- Connect Wallet -->
+      <div class="mb-6 text-center">
+        <h2 class="text-xl font-semibold mb-2">Connect Wallet</h2>
+        <div class="flex justify-center gap-4">
+          <button
+            id="connectMetamaskBtn"
+            class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+          >
+            Metamask
+          </button>
+          <button
+            id="connectOkxBtn"
+            class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition"
+          >
+            OKX Wallet
+          </button>
+        </div>
+
+        <!-- Tempat tampil alamat akun -->
+        <p id="walletAddress" class="mt-2 text-gray-700 font-medium"></p>
+      </div>
+
+      <!-- Tambah Proposal -->
+      <div class="mb-6">
+        <h2 class="text-xl font-semibold mb-2">Tambah Proposal (Owner)</h2>
+        <div class="flex gap-3">
+          <input
+            id="proposalInput"
+            type="text"
+            placeholder="Nama proposal..."
+            class="flex-1 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          <button
+            id="addProposalBtn"
+            class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
+          >
+            Tambah
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar Proposal -->
+      <div>
+        <h2 class="text-xl font-semibold mb-2">Daftar Proposal</h2>
+        <div id="proposalList" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- App.js -->
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
